@@ -69,6 +69,7 @@ section{position:relative}
 .card.link{cursor:pointer}
 .pv{position:relative;aspect-ratio:16/10;border-radius:22px;overflow:hidden;background:linear-gradient(160deg,#1E4B35,#153828);border:1px solid rgba(242,232,213,.2);display:grid;place-items:center;transition:border-color .4s,transform .6s var(--ease)}
 .pv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pv.tall img{inset:5%;width:90%;height:90%;filter:drop-shadow(0 12px 28px rgba(0,0,0,.35))}
 .pv .ph{display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--mute);font-size:13px;letter-spacing:.14em;text-transform:uppercase}
 .pv .ph b{font-size:clamp(40px,5vw,72px);font-weight:800;letter-spacing:-.04em;color:rgba(242,232,213,.35)}
 .card.link:hover .pv{border-color:var(--orange);transform:translateY(-6px)}
@@ -317,20 +318,35 @@ function hoverCursor(el,label){
    To fill in a project, edit its line below:
    t = title, d = short description, g = category/tools, y = year,
    img = image path (e.g. 'work/01.jpg'), fit = 'contain' to show the whole image (optional), href = link when clicked (optional).
+   tall = true for portrait work (flyers, magazines): shown whole on a dark panel.
    c = category: 'deck' (Presentation Deck), 'article' (Articles & Media), 'flyer' (Flyer).
    A category with no work yet shows a "Coming soon" card. */
 const cats=[{k:'deck',t:'Presentation Deck'},{k:'article',t:'Articles & Media'},{k:'flyer',t:'Flyer'}];
 const works=[
+  {c:'deck',t:'Insurance Literacy & Inclusion',d:'A talk deck for Askrindo in Surabaya on how insurance protects every stage of life, from families to infrastructure projects.',g:'Presentation design',y:'2025',img:'work/insurance-literacy-2025.jpg',fit:'contain',href:'pdf/insurance-literacy-2025.pdf'},
   {c:'deck',t:'Campus Connect × Moneyfestasi',d:'A presentation deck for Askrindo\'s President Director at iNews Media Group\'s Campus Connect, Universitas Tarumanagara, on balancing profit and social impact.',g:'Presentation design',y:'2025',img:'work/campus-connect.jpg',fit:'contain',href:'pdf/moneyfestasi.pdf'},
   {c:'deck',t:'Warta Ekonomi Interview',d:'A presentation deck prepared for Askrindo\'s President Director for his Warta Ekonomi media interview on 9 February 2026.',g:'Presentation design',y:'2026',img:'work/warta-ekonomi.jpg',fit:'contain',href:'pdf/warta-ekonomi.pdf'},
+  {c:'deck',t:'Cognitive Bias in Decision-Making',d:'A deck for Askrindo\'s President Director explaining how cognitive biases distort business decisions and risk management.',g:'Presentation design',y:'2026',img:'work/cognitive-bias.jpg',fit:'contain',href:'pdf/cognitive-bias.pdf'},
+  {c:'deck',t:'Enterprise Risk Management Theory',d:'Session 2 of a doctoral Business Management lecture series, covering the theories behind ERM, from The Innovator\'s Dilemma to Groupthink.',g:'Lecture deck',y:'2026',img:'work/erm-fundamentals.jpg',fit:'contain',href:'pdf/erm-fundamentals.pdf'},
+  {c:'deck',t:'Geopolitics & Insurance',d:'A briefing deck on the WEF Global Risks Report 2026 and what rising geopolitical tension means for the insurance industry.',g:'Presentation design',y:'2026',img:'work/geopolitics-insurance.jpg',fit:'contain',href:'pdf/geopolitics-insurance.pdf'},
+  {c:'deck',t:'Domestic & International Case Studies',d:'A lecture discussion deck on the lessons behind failed insurance companies, in Indonesia and abroad.',g:'Lecture deck',y:'2026',img:'work/case-studies.jpg',fit:'contain',href:'pdf/case-studies.pdf'},
+  {c:'deck',t:'Insurance Streamlining',d:'A lecture deck on streamlining Indonesia\'s insurance industry, from literacy and inclusion gaps to market-deepening strategies.',g:'Lecture deck',y:'2026',img:'work/streamlining.jpg',fit:'contain',href:'pdf/streamlining.pdf'},
+  {c:'deck',t:'Risk Culture',d:'Meeting 7 of the lecture series, on how an organisation\'s values and behaviour shape the way it handles risk.',g:'Lecture deck',y:'2026',img:'work/risk-culture.jpg',fit:'contain',href:'pdf/risk-culture.pdf'},
+  {c:'deck',t:'UNJ Employer Meeting',d:'A talk-show deck for Askrindo\'s President Director at Universitas Negeri Jakarta on closing the gap between graduates and industry needs.',g:'Presentation design',y:'2026',img:'work/unj-employer-meeting.jpg',fit:'contain',href:'pdf/unj-employer-meeting.pdf'},
+  {c:'deck',t:'Early Childhood Education Ecosystem',d:'An English-language deck from Askrindo on transforming Indonesia\'s early childhood education ecosystem towards Golden Indonesia.',g:'Presentation design',y:'2026',img:'work/early-childhood-education.jpg',fit:'contain',href:'pdf/early-childhood-education.pdf'},
   {c:'deck',t:'Indonesia Business Outlook 2027',d:'A keynote deck for Askrindo\'s President Director at KAGAMA MBA Business Forum 2026, UGM, on de-risking growth through credit guarantees and business resilience.',g:'Presentation design',y:'2026',img:'work/business-outlook-2027.jpg',fit:'contain',href:'pdf/business-outlook-2027.pdf'},
+  {c:'article',t:'Askrindo Newsletter: Special Edition',d:'Issue 4 of Askrindo\'s internal magazine, featuring a speech by Danantara COO Dony Oskaria on streamlining, governance and economic growth.',g:'Newsletter layout',y:'2026',img:'work/newsletter-donny-oskaria.jpg',fit:'contain',tall:true,href:'pdf/newsletter-donny-oskaria.pdf'},
+  {c:'flyer',t:'Independence Day Banner',d:'A portrait banner for Askrindo and Danantara celebrating Indonesia\'s 81st Independence Day.',g:'Banner',y:'2026',img:'work/banner-portrait.jpg',fit:'contain',tall:true,href:'pdf/banner-portrait.pdf'},
+  {c:'flyer',t:'Fohoway Company Profile',d:'A brochure introducing Fohoway International\'s global network and its Indonesian office.',g:'Brochure',y:'',img:'work/fohoway-company-profile.jpg',fit:'contain',tall:true,href:'pdf/fohoway-company-profile.pdf'},
+  {c:'flyer',t:'Fohoway Health Check Kit',d:'Health-awareness flyers and a check-up registration form, opening with ten diseases common in modern life.',g:'Flyer set',y:'',img:'work/fohoway-products.jpg',fit:'contain',tall:true,href:'pdf/fohoway-products.pdf'},
+  {c:'flyer',t:'Fohoway Energy Shawl',d:'A product brochure for Fohoway\'s limited-edition energy shawl, available in three colours.',g:'Product brochure',y:'',img:'work/selendang-brochure.jpg',fit:'contain',tall:true,href:'pdf/selendang-brochure.pdf'},
 ];
 const track=$('#track'),tabs=$('#tabs');
 function card(w,i){
   const el=document.createElement(w.href?'a':'div');el.className='card'+(w.href?' link':'');
   if(w.href){el.href=w.href;el.target='_blank';el.rel='noopener';}
   const n=String(i+1).padStart(2,'0');
-  el.innerHTML=`<div class="pv"${w.fit?' style="background:#fff"':''}>${w.img?`<img src="${w.img}" alt="${w.t}" loading="lazy"${w.fit?` style="object-fit:${w.fit}"`:''}>`:`<div class="ph"><b>${n}</b>Work goes here</div>`}</div>
+  el.innerHTML=`<div class="pv${w.tall?' tall':''}"${w.fit&&!w.tall?' style="background:#fff"':''}>${w.img?`<img src="${w.img}" alt="${w.t}" loading="lazy"${w.fit?` style="object-fit:${w.fit}"`:''}>`:`<div class="ph"><b>${n}</b>Work goes here</div>`}</div>
     <div class="cap"><div><h3>${n} · ${w.t}</h3><p>${w.d}</p></div><small>${[w.g,w.y].filter(Boolean).join(' · ')}</small></div>`;
   if(w.href)hoverCursor(el,'OPEN');
   return el;
