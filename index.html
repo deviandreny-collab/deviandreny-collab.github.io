@@ -76,6 +76,12 @@ section{position:relative}
 .card .cap h3{font-size:clamp(18px,1.8vw,26px);letter-spacing:-.02em}
 .card .cap small{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--orange);white-space:nowrap}
 .card .cap p{font-size:14px;color:var(--mute);margin-top:4px}
+@media(max-width:800px){.card{width:min(82vw,420px)}.card .cap{flex-direction:column;gap:8px}}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;padding:0 var(--pad);margin-bottom:3vh}
+.tabs button{font:inherit;font-size:13px;letter-spacing:.06em;color:var(--white);background:transparent;border:1px solid rgba(242,232,213,.3);border-radius:999px;padding:10px 18px;cursor:pointer;transition:all .3s}
+.tabs button sup{font-size:10px;margin-left:4px;opacity:.7}
+.tabs button:hover{border-color:var(--orange)}
+.tabs button.on{background:var(--orange);border-color:var(--orange);color:#0F2A1F;font-weight:600}
 .card.more .pv{color:#0F2A1F;background:var(--orange);border-color:var(--orange);font-size:clamp(24px,3vw,44px);font-weight:800;letter-spacing:-.03em;text-align:center;padding:20px}
 
 /* pengalaman */
@@ -157,6 +163,7 @@ footer h2 em{font-style:normal;color:var(--terra)}
       <div><div class="eyebrow">Work</div><h2 style="margin-top:14px">Selected work</h2></div>
       <div class="eyebrow" style="opacity:.7">Scroll →</div>
     </div>
+    <div class="tabs" id="tabs" role="tablist" aria-label="Work categories"></div>
     <div class="track" id="track"></div>
   </section>
 
@@ -310,25 +317,57 @@ function hoverCursor(el,label){
    To fill in a project, edit its line below:
    t = title, d = short description, g = category/tools, y = year,
    img = image path (e.g. 'work/01.jpg'), fit = 'contain' to show the whole image (optional), href = link when clicked (optional).
-   Leave img empty ('') to show the "Work goes here" placeholder. */
+   c = category: 'deck' (Presentation Deck), 'article' (Articles & Media), 'flyer' (Flyer).
+   A category with no work yet shows a "Coming soon" card. */
+const cats=[{k:'deck',t:'Presentation Deck'},{k:'article',t:'Articles & Media'},{k:'flyer',t:'Flyer'}];
 const works=[
-  {t:'Campus Connect × Moneyfestasi',d:'A presentation deck for Askrindo\'s President Director at iNews Media Group\'s Campus Connect, Universitas Tarumanagara, on balancing profit and social impact.',g:'Presentation design',y:'2025',img:'work/campus-connect.jpg',fit:'contain',href:'pdf/moneyfestasi.pdf'},
-  {t:'Warta Ekonomi Interview',d:'A presentation deck prepared for Askrindo\'s President Director for his Warta Ekonomi media interview on 9 February 2026.',g:'Presentation design',y:'2026',img:'work/warta-ekonomi.jpg',fit:'contain',href:'pdf/warta-ekonomi.pdf'},
-  {t:'Indonesia Business Outlook 2027',d:'A keynote deck for Askrindo\'s President Director at KAGAMA MBA Business Forum 2026, UGM, on de-risking growth through credit guarantees and business resilience.',g:'Presentation design',y:'2026',img:'work/business-outlook-2027.jpg',fit:'contain',href:'pdf/business-outlook-2027.pdf'},
+  {c:'deck',t:'Campus Connect × Moneyfestasi',d:'A presentation deck for Askrindo\'s President Director at iNews Media Group\'s Campus Connect, Universitas Tarumanagara, on balancing profit and social impact.',g:'Presentation design',y:'2025',img:'work/campus-connect.jpg',fit:'contain',href:'pdf/moneyfestasi.pdf'},
+  {c:'deck',t:'Warta Ekonomi Interview',d:'A presentation deck prepared for Askrindo\'s President Director for his Warta Ekonomi media interview on 9 February 2026.',g:'Presentation design',y:'2026',img:'work/warta-ekonomi.jpg',fit:'contain',href:'pdf/warta-ekonomi.pdf'},
+  {c:'deck',t:'Indonesia Business Outlook 2027',d:'A keynote deck for Askrindo\'s President Director at KAGAMA MBA Business Forum 2026, UGM, on de-risking growth through credit guarantees and business resilience.',g:'Presentation design',y:'2026',img:'work/business-outlook-2027.jpg',fit:'contain',href:'pdf/business-outlook-2027.pdf'},
 ];
-const track=$('#track');
-works.forEach((w,i)=>{
+const track=$('#track'),tabs=$('#tabs');
+function card(w,i){
   const el=document.createElement(w.href?'a':'div');el.className='card'+(w.href?' link':'');
   if(w.href){el.href=w.href;el.target='_blank';el.rel='noopener';}
   const n=String(i+1).padStart(2,'0');
   el.innerHTML=`<div class="pv"${w.fit?' style="background:#fff"':''}>${w.img?`<img src="${w.img}" alt="${w.t}" loading="lazy"${w.fit?` style="object-fit:${w.fit}"`:''}>`:`<div class="ph"><b>${n}</b>Work goes here</div>`}</div>
     <div class="cap"><div><h3>${n} · ${w.t}</h3><p>${w.d}</p></div><small>${[w.g,w.y].filter(Boolean).join(' · ')}</small></div>`;
-  track.appendChild(el);
   if(w.href)hoverCursor(el,'OPEN');
+  return el;
+}
+function renderWork(k){
+  track.innerHTML='';
+  const list=works.filter(w=>w.c===k);
+  list.forEach((w,i)=>track.appendChild(card(w,i)));
+  if(!list.length){
+    const ph=document.createElement('div');ph.className='card';
+    ph.innerHTML=`<div class="pv"><div class="ph"><b>Soon</b>${cats.find(c=>c.k===k).t} coming soon</div></div><div class="cap"><div><h3>Coming soon</h3><p>New work in this category is on its way.</p></div></div>`;
+    track.appendChild(ph);
+  }
+  const more=document.createElement('a');more.className='card more link';more.href='samples.html';
+  more.innerHTML='<div class="pv">Motion experiments →</div><div class="cap"><div><h3>Motion samples</h3><p>Six web animation experiments.</p></div></div>';
+  track.appendChild(more);hoverCursor(more,'VIEW');
+  if(innerWidth<=800){track.scrollLeft=0;track.querySelectorAll('.card').forEach(c=>{c.style.scrollSnapAlign='center';c.style.flex='none'});}
+}
+cats.forEach((c,i)=>{
+  const b=document.createElement('button');b.type='button';b.role='tab';b.dataset.k=c.k;
+  const n=works.filter(w=>w.c===c.k).length;
+  b.innerHTML=`${c.t}${n?`<sup>${n}</sup>`:''}`;
+  if(i===0){b.classList.add('on');b.setAttribute('aria-selected','true');}
+  b.addEventListener('click',()=>{
+    if(b.classList.contains('on'))return;
+    tabs.querySelectorAll('button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b)});
+    renderWork(c.k);
+    if(workST){
+      ScrollTrigger.refresh();
+      const y=workST.start;
+      if(scrollY>y+1){lenis?lenis.scrollTo(y,{immediate:true}):scrollTo(0,y);}
+    }
+  });
+  tabs.appendChild(b);
 });
-const more=document.createElement('a');more.className='card more link';more.href='samples.html';
-more.innerHTML='<div class="pv">Motion experiments →</div><div class="cap"><div><h3>Motion samples</h3><p>Six web animation experiments.</p></div></div>';
-track.appendChild(more);hoverCursor(more,'VIEW');
+let workST=null;
+renderWork(cats[0].k);
 
 /* pernyataan */
 const stmt=$('#stmt'),hl=['Graphic','Designer','functional','appealing','AI'];
@@ -340,8 +379,10 @@ gsap.to('#stmt .w',{opacity:1,stagger:.1,ease:'none',scrollTrigger:{trigger:'#st
 /* karya horizontal */
 ScrollTrigger.matchMedia({
   '(min-width: 801px)':()=>{
-    gsap.to(track,{x:()=>-(track.scrollWidth-innerWidth),ease:'none',
-      scrollTrigger:{trigger:'.work',pin:true,scrub:1,start:'top top',end:()=>'+='+(track.scrollWidth-innerWidth),invalidateOnRefresh:true}});
+    const tw=gsap.to(track,{x:()=>-Math.max(0,track.scrollWidth-innerWidth),ease:'none',
+      scrollTrigger:{trigger:'.work',pin:true,scrub:1,start:'top top',end:()=>'+='+Math.max(1,track.scrollWidth-innerWidth),invalidateOnRefresh:true}});
+    workST=tw.scrollTrigger;
+    return()=>{workST=null};
   },
   '(max-width: 800px)':()=>{
     $('.work').style.cssText='height:auto;padding:12vh 0';
